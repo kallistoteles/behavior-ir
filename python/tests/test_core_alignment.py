@@ -14,14 +14,14 @@ import pytest
 import behavior
 
 ROOT = Path(__file__).resolve().parents[2]
-CURRENT_CORE = "0.16.0"
+CURRENT_CORE = "0.17.0"
 
 
 def test_the_declared_core_release_is_current() -> None:
     pin = json.loads((ROOT / "core-release.json").read_text())
     assert pin["format"] == "behavior.core_pin.v1"
     assert pin["version"] == CURRENT_CORE
-    assert pin["tag"] == f"v{CURRENT_CORE}"
+    assert pin["tag"] == f"qualification/core-{CURRENT_CORE}-read-recovery"
     assert pin["repository"] == "https://github.com/kallistoteles/behavior-ir-core"
     assert re.fullmatch(r"[0-9a-f]{40}", pin["commit"])
     expected_assets = {

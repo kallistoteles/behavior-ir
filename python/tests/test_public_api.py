@@ -59,8 +59,11 @@ def test_backend_methods_equal_the_manifest() -> None:
     guarded = set(re.findall(r'hasattr\("([a-z_]+)"\)', py))
     trait = (_core_crate("behavior-store") / "src" / "lib.rs").read_text()
     body = trait.split("pub trait Backend")[1].split("\n}\n")[0]
-    declared = set(re.findall(r"fn ([a-z_]+)\(", body))
-    assert called | guarded == declared
+    declarations = dict(re.findall(r"^    fn ([a-z_]+)\([^{};]*?([;{])", body, re.MULTILINE))
+    rust_defaults = {"commit_hashed", "record_for_data_replay", "record_shared"}
+    assert set(declarations) == called | guarded | rust_defaults
+    assert (called | guarded).isdisjoint(rust_defaults)
+    assert all(declarations[name] == "{" for name in rust_defaults)
     assert set(MANIFEST["backend"]["required"]) == called - guarded
     assert set(MANIFEST["backend"]["optional"]) == guarded
 

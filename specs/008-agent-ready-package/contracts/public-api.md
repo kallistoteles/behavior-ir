@@ -43,8 +43,13 @@ flags.)
 |---|---|
 | `python` | `set(behavior.__all__) != set(manifest.python.names)` |
 | `cli` | the CLI's command tree (subcommands and flags) differs from `manifest.cli` |
-| `backend` | the backend methods the store calls differ from `manifest.backend` |
+| `backend` | the Python adapter callbacks differ from `manifest.backend`, or a Rust-only Backend hook lacks its default |
 | `skills` | a consumer skill references `behavior.X` or `behavior <cmd>` absent from the manifest |
 
 A change to the public surface is a reviewed diff of this file. It is classified by the
 versioning policy (additive = patch, removal/change = minor).
+
+Core's `commit_hashed`, `record_for_data_replay` and `record_shared` have Rust
+defaults that call the existing `commit` or `record` method. The Python host
+manifest lists exactly the required and optional callbacks the adapter
+invokes. Python backends use `commit` and `record` for these operations.

@@ -29,6 +29,12 @@ fn lowered_analysis_is_complete_data_and_never_a_certificate() {
 }
 #[test]
 fn proof_and_exhaustion_assessments_have_scope_identities_classes_and_external_boundaries() {
+    let core_pin: serde_json::Value =
+        serde_json::from_str(include_str!("../../../core-release.json")).unwrap();
+    let core_release = json!({
+        "version": core_pin["version"].as_str().unwrap(),
+        "commit": core_pin["commit"].as_str().unwrap(),
+    });
     let m = support::fixture();
     let a = analysis(&m);
     let tools = ProofToolchain::locked().unwrap();
@@ -57,7 +63,7 @@ fn proof_and_exhaustion_assessments_have_scope_identities_classes_and_external_b
         assert_eq!(report["format"], "behavior.safety_evidence.v2");
         assert_eq!(report["scope"], "OrdinaryTransitions");
         assert_eq!(report["checker_version"], 3);
-        assert_eq!(report["core_release"]["version"], "0.16.0");
+        assert_eq!(report["core_release"], core_release);
         assert_eq!(report["initial_validity"], "Unestablished");
         assert_eq!(report["behavior_hash"], a.inventory().behavior_hash());
         assert_eq!(report["policy_set_hash"], a.policy_set_hash());

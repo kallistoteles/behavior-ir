@@ -281,7 +281,7 @@
    "with_trusted_evidence": "function"
   }
  },
- "release": "0.15.0",
+ "release": "0.16.0rc1",
  "solver": {
   "name": "z3",
   "version": "4.16.0"

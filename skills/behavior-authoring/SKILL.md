@@ -1,12 +1,12 @@
 ---
 name: behavior-authoring
 description: Model a domain as Behavior with the Python binding (entities, field types, actions, creation and removal, references, queries over sets, entity constraints, module invariants, exact arithmetic, declared reads, commands, StateMachine, RequestFlow, Approval, WorkQueue, composition, FieldOwnership and LifecycleDependency). Use when writing or changing a behavior model.
-release: 0.16.0-rc.1
+release: 0.16.0-rc.2
 ---
 
 # Authoring behavior
 
-This skill describes **Behavior release 0.16.0-rc.1**. Use only what is described here or listed in the
+This skill describes **Behavior release 0.16.0-rc.2**. Use only what is described here or listed in the
 release's public API (`behavior.versions()` reports the installed release). Everything is imported
 from the `behavior` package.
 
@@ -496,7 +496,7 @@ inspect the complete final module, including generated actions; they do not gene
 state or change ordinary Core behavior. Successful lowering is not certification. For the
 separate proof workflow and its assumptions, use the behavior-verification skill.
 
-## Requirements that are semantic gaps in 0.16.0-rc.1
+## Requirements that are semantic gaps in 0.16.0-rc.2
 
 Record these, do not approximate them:
 

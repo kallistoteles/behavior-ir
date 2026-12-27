@@ -1,12 +1,12 @@
 ---
 name: behavior-verification
 description: Run Core verification and Safety certification or independent evidence checking; act on verification results (proven, counterexample, inconclusive), fixing the model rather than weakening checks, and telling verifier precision debt from a missing requirement. Use after writing or changing a behavior model, and whenever an attestation is not verified.
-release: 0.16.0-rc.1
+release: 0.16.0-rc.2
 ---
 
 # Verifying behavior
 
-This skill describes **Behavior release 0.16.0-rc.1**. Use only what is described here or listed in the
+This skill describes **Behavior release 0.16.0-rc.2**. Use only what is described here or listed in the
 release's public API.
 
 The package bundles Core 0.16.0 and verifier 0.11.0, including corrected read-filter,
@@ -24,7 +24,7 @@ fresh required-governance v1 writes require explicit adoption into store-v2 hist
 ## Safety certification
 
 Safety certification is separate from Core SMT verification. For Safety policies, use the
-public certification workflow in `models/examples/safety_models/README.md`. Release 0.16.0-rc.1
+public certification workflow in `models/examples/safety_models/README.md`. Release 0.16.0-rc.2
 uses checker 3, statement version 2 and separate v2 evidence/bundles. Certification and
 independent checking cover the exact admitted module and complete expected policy set;
 loading or hashing a bundle alone establishes neither validity nor completeness.
@@ -271,7 +271,7 @@ assert check["outcome"] == "inconclusive" and not debt.verified
 
 The command line has `behavior migration verify <source> <target> <migration>`.
 
-## Precision debt catalogue (release 0.16.0-rc.1)
+## Precision debt catalogue (release 0.16.0-rc.2)
 
 These properties can hold and still be inconclusive. They are verifier limits, not model errors.
 

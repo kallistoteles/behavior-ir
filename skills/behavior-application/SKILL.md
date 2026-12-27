@@ -1,12 +1,12 @@
 ---
 name: behavior-application
 description: Build the host application around a Behavior model (certified deployment segments, stores, evaluate and commit, reads and read intents for agents, conflicts, replay, custom storage backends, supplying facts), keeping every business rule in behavior. Use when writing services, handlers, jobs or storage code that use a behavior model.
-release: 0.16.0-rc.1
+release: 0.16.0-rc.2
 ---
 
 # Building an application on Behavior
 
-This skill describes **Behavior release 0.16.0-rc.1**. Use only what is described here or listed in the
+This skill describes **Behavior release 0.16.0-rc.2**. Use only what is described here or listed in the
 release's public API.
 
 This release bundles Core 0.16.0 (verifier 0.11.0). Public Models and command declarations
@@ -394,7 +394,7 @@ of this automatically, so prefer a store for anything that changes state.
 ## Deploying Safety-certified behavior
 
 Safety evidence is a build artifact, independent of Store state and deterministic replay.
-Release 0.16.0-rc.1 uses checker 3 and v2 evidence/bundles. Independently check supplied evidence
+Release 0.16.0-rc.2 uses checker 3 and v2 evidence/bundles. Independently check supplied evidence
 against the exact module and the complete expected Safety policy set before relying on it.
 Core execution and replay require neither Lean nor certificates.
 
